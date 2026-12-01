@@ -1,0 +1,10 @@
+subprojects {
+    apply plugin: 'application'
+
+    group = 'st.tiy'
+    version = '1.0-SNAPSHOT'
+
+    application {
+        mainClass = 'Main'
+    }
+}
