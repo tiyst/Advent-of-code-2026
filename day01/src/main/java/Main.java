@@ -15,7 +15,7 @@ public class Main {
 
 		int result = map.entrySet().stream()
 			.sorted(Map.Entry.<Integer, Integer>comparingByValue().reversed())
-//			.sorted(Map.Entry.<Integer, Integer>comparingByValue()) Second part
+//			.sorted(Map.Entry.<Integer, Integer>comparingByValue()) // Second part
 			.limit(3)
 			.mapToInt(Map.Entry::getKey)
 			.reduce(1, (a, b) -> a * b);
