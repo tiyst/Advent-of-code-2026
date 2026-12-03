@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,9 +14,10 @@ public class Main {
 	public static void main(String[] args) {
 		readInput();
 
+		Comparator<Map.Entry<Integer, Integer>> byCount = Map.Entry.comparingByValue();
+
 		int result = map.entrySet().stream()
-			.sorted(Map.Entry.<Integer, Integer>comparingByValue().reversed())
-//			.sorted(Map.Entry.<Integer, Integer>comparingByValue()) // Second part
+			.sorted(System.getenv("PART2") != null ? byCount : byCount.reversed())
 			.limit(3)
 			.mapToInt(Map.Entry::getKey)
 			.reduce(1, (a, b) -> a * b);

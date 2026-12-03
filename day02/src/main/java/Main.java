@@ -18,13 +18,15 @@ public class Main {
 
 	public static void main(String[] args) {
 		String program = readInput(); // In separate method to make part two easier to impl
-//		program = optimizeInput(program);  // Part two
+		if (System.getenv("PART2") != null) {
+			program = optimizeInput(program);
+		}
 
 		int currentDistance = 0;
 		String currentStation = "r";
 
 		for (char station : program.toCharArray()) {
-			Integer i = stations.get(String.valueOf((station)));
+			Integer i = stations.get(String.valueOf(station));
 			currentDistance += (i - stations.get(currentStation) + 5) % 6 + 1;
 			currentStation = String.valueOf(station);
 		}
